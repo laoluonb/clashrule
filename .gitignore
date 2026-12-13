@@ -1,0 +1,15 @@
+# Local credentials and generated private configurations
+.env
+.env.*
+*.secret.*
+*.private.*
+*.local.yaml
+*.local.yml
+providers/
+ruleset/
+
+# Local editor and runtime files
+.vscode/
+.idea/
+*.log
+*.tmp

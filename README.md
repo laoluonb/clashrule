@@ -2,22 +2,27 @@
 
 Clash / Mihomo 规则、分流配置和订阅转换模板。
 
-## 文件说明
+## 目录结构
 
-| 文件 | 用途 |
-| --- | --- |
-| [`jhsub-clashrule.yaml`](./jhsub-clashrule.yaml) | 脱敏版 Mihomo 配置，包含 AI、GFW、国内直连和流媒体分组 |
-| [`simple.ini`](./simple.ini) | ACL4SSR 订阅转换模板 |
-| [`cf1.yaml`](./cf1.yaml) | 示例 Mihomo 配置 |
-| [`AI.list`](./AI.list) | AI 服务规则 |
-| [`Copilot.list`](./Copilot.list) | Copilot 规则 |
-| [`Direct.list`](./Direct.list) | 直连规则 |
-| [`ProxyLite.list`](./ProxyLite.list) | 代理规则 |
-| [`Steam_CDN.list`](./Steam_CDN.list) | Steam CDN 直连规则 |
+```text
+configs/      Mihomo 配置
+converters/   ACL4SSR 订阅转换模板
+rules/        域名、IP 和应用规则
+scripts/      辅助脚本
+archive/      历史测试文件
+```
 
-## `jhsub-clashrule.yaml`
+## 推荐配置
 
-这是一个不含节点凭据的公开模板。使用前只需修改：
+[`configs/jhsub-clashrule.yaml`](./configs/jhsub-clashrule.yaml) 是公开脱敏版 Mihomo 配置：
+
+- ChatGPT、Copilot 等 AI 服务使用 `🤖 AI 专用`
+- GFW 匹配使用 `🛡️ GFW/异常代理`
+- 已知国内域名和国内媒体使用 `🎯 全球直连`
+- 未命中规则的流量使用 `🛡️ GFW/异常代理`
+- 节点通过 `proxy-providers` 动态加载
+
+使用前修改：
 
 ```yaml
 proxy-providers:
@@ -25,28 +30,25 @@ proxy-providers:
     url: "https://YOUR-SUBSCRIPTION-URL"
 ```
 
-请替换为自己的订阅地址。不要把包含订阅令牌、UUID、密码、Reality 公钥或私钥的真实配置提交到公开仓库。
+配置模板不含节点 UUID、Reality 参数、密码或私有订阅地址。
 
-默认分流逻辑：
+## 规则
 
-- ChatGPT、Copilot 等 AI 服务进入 `🤖 AI 专用`
-- GFW 规则进入 `🛡️ GFW/异常代理`
-- 已知国内域名和国内媒体进入 `🎯 全球直连`
-- 未命中规则的流量进入 `🛡️ GFW/异常代理`
-- 节点延迟测试使用 Google 204 地址
+规则文件位于 [`rules/`](./rules)：
 
-如果希望未命中规则的流量默认直连，把最后一条规则改成：
-
-```yaml
-- MATCH,🎯 全球直连
-```
+- [`AI.list`](./rules/AI.list)：AI 服务
+- [`Copilot.list`](./rules/Copilot.list)：Copilot
+- [`Direct.list`](./rules/Direct.list)：直连
+- [`ProxyLite.list`](./rules/ProxyLite.list)：补充代理
+- [`Steam_CDN.list`](./rules/Steam_CDN.list)：Steam CDN
+- `direct-domain-list.txt`、`googlecn.txt`：补充域名列表
 
 ## 订阅转换
 
-仓库中的 `simple.ini` 可用于 ACL4SSR 兼容的订阅转换服务。仓库规则地址使用 GitHub Raw，例如：
+[`converters/simple.ini`](./converters/simple.ini) 是 ACL4SSR 兼容的转换模板。仓库规则可通过 GitHub Raw 引用：
 
 ```text
-https://raw.githubusercontent.com/laoluonb/clashrule/main/AI.list
+https://raw.githubusercontent.com/laoluonb/clashrule/main/rules/AI.list
 ```
 
 转换服务示例：
@@ -55,8 +57,15 @@ https://raw.githubusercontent.com/laoluonb/clashrule/main/AI.list
 https://api.asailor.org/sub
 ```
 
-实际使用时，请对原订阅地址进行 URL 编码，并把订阅令牌放在私有环境中。
+使用时请对原订阅地址进行 URL 编码，并把订阅令牌放在私有环境中。
 
 ## 安全说明
 
-本仓库只放规则和脱敏配置。节点名称、服务器地址、UUID、密码、Reality 参数和私有订阅地址都属于敏感信息，不应提交到公开 GitHub 仓库。
+当前版本已移除旧的真实节点配置和 Base64 订阅文件。公开仓库不应提交：
+
+- 节点 UUID、密码和订阅令牌
+- Reality 公钥、短 ID 或私钥
+- 带认证信息的订阅 URL
+- 服务器管理密码和 SSH 凭据
+
+旧提交历史中可能仍存在已移除的敏感文件；如这些凭据仍在使用，应先轮换凭据，再进行 Git 历史清理。
