@@ -1,110 +1,62 @@
-## ACL4SSR_Online_Full_Mannix.ini
+# ClashRule
 
-自定义 订阅转换 配置转换 规则转换 的远程配置：
+Clash / Mihomo 规则、分流配置和订阅转换模板。
 
-https://raw.githubusercontent.com/zsokami/ACL4SSR/main/ACL4SSR_Online_Full_Mannix.ini
+## 文件说明
 
-修改自 https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/config/ACL4SSR_Online_Full.ini
+| 文件 | 用途 |
+| --- | --- |
+| [`jhsub-clashrule.yaml`](./jhsub-clashrule.yaml) | 脱敏版 Mihomo 配置，包含 AI、GFW、国内直连和流媒体分组 |
+| [`simple.ini`](./simple.ini) | ACL4SSR 订阅转换模板 |
+| [`cf1.yaml`](./cf1.yaml) | 示例 Mihomo 配置 |
+| [`AI.list`](./AI.list) | AI 服务规则 |
+| [`Copilot.list`](./Copilot.list) | Copilot 规则 |
+| [`Direct.list`](./Direct.list) | 直连规则 |
+| [`ProxyLite.list`](./ProxyLite.list) | 代理规则 |
+| [`Steam_CDN.list`](./Steam_CDN.list) | Steam CDN 直连规则 |
 
-远程配置短链：`https://mnnx.cc/config`
+## `jhsub-clashrule.yaml`
 
-订阅转换短链（原订阅链接需 URL 编码）：
+这是一个不含节点凭据的公开模板。使用前只需修改：
 
-- `https://mnnx.cc/v1?url={原订阅链接}` (url.v1.mk)
-- `https://mnnx.cc/dler?url={原订阅链接}` (api.dler.io)
-- `https://mnnx.cc/id9?url={原订阅链接}` (sub.id9.cc)
-- `https://mnnx.cc/0z?url={原订阅链接}` (api-suc.0z.gs)
-- `https://max.mnnx.cc/{自定义后端地址}?url={原订阅链接}`
+```yaml
+proxy-providers:
+  SUBSCRIPTION:
+    url: "https://YOUR-SUBSCRIPTION-URL"
+```
 
-订阅转换反代（自动去除无节点的分组等功能，项目地址：<https://github.com/zsokami/subcvt-mannix>）：
+请替换为自己的订阅地址。不要把包含订阅令牌、UUID、密码、Reality 公钥或私钥的真实配置提交到公开仓库。
 
-`https://scmx.cc?url={原订阅链接}`
+默认分流逻辑：
 
-## ACL4SSR_Online_Mannix.ini
+- ChatGPT、Copilot 等 AI 服务进入 `🤖 AI 专用`
+- GFW 规则进入 `🛡️ GFW/异常代理`
+- 已知国内域名和国内媒体进入 `🎯 全球直连`
+- 未命中规则的流量进入 `🛡️ GFW/异常代理`
+- 节点延迟测试使用 Google 204 地址
 
-去除国家/地区：
+如果希望未命中规则的流量默认直连，把最后一条规则改成：
 
-https://raw.githubusercontent.com/zsokami/ACL4SSR/main/ACL4SSR_Online_Mannix.ini
+```yaml
+- MATCH,🎯 全球直连
+```
 
-远程配置短链：`https://mnnx.cc/config-nc`
+## 订阅转换
 
-订阅转换短链（原订阅链接需 URL 编码）：
+仓库中的 `simple.ini` 可用于 ACL4SSR 兼容的订阅转换服务。仓库规则地址使用 GitHub Raw，例如：
 
-- `https://mnnx.cc/v1-nc?url={原订阅链接}` (url.v1.mk)
-- `https://mnnx.cc/dler-nc?url={原订阅链接}` (api.dler.io)
-- `https://mnnx.cc/id9-nc?url={原订阅链接}` (sub.id9.cc)
-- `https://mnnx.cc/0z-nc?url={原订阅链接}` (api-suc.0z.gs)
-- `https://min.mnnx.cc/{自定义后端地址}?url={原订阅链接}`
+```text
+https://raw.githubusercontent.com/laoluonb/clashrule/main/AI.list
+```
 
----
+转换服务示例：
 
-### V3
+```text
+https://api.asailor.org/sub
+```
 
-扩展 APP 广告拦截规则，对某些影视/动漫 APP 有加速奇效：
+实际使用时，请对原订阅地址进行 URL 编码，并把订阅令牌放在私有环境中。
 
-https://raw.githubusercontent.com/zsokami/ACL4SSR/main/BanProgramAD1.list
+## 安全说明
 
-附 hosts 文件（自动更新）：
-
-https://raw.githubusercontent.com/zsokami/ACL4SSR/main/hosts
-
----
-
-### V2
-
-自带旗帜 emoji 添加逻辑，原名不包含旗帜 emoji 才添加，原名已包含旗帜 emoji 则不添加
-
-**需去除订阅转换链接中的参数 `emoji=true/false` 才能生效**，参考例子：
-
-`https://api.dler.io/sub?target=clash&udp=true&scv=true&config=https://raw.githubusercontent.com/zsokami/ACL4SSR/main/ACL4SSR_Online_Full_Mannix.ini&url={原订阅链接}`
-
----
-
-⚠ 重要！每个组名的**空格**后面都添加了一个**隐藏字符 \u200d** 用于防止与节点重名，改名需谨慎
-
-移除
-- 📢 谷歌FCM
-- Ⓜ️ 微软云盘
-- Ⓜ️ 微软服务
-- 🍎 苹果服务
-- 📲 电报消息
-- 🎶 网易音乐
-- 🎮 游戏平台
-- 📹 油管视频
-- 🎥 奈飞视频
-- 🌏 国内媒体
-- 🌍 国外媒体
-- 📺 巴哈姆特
-- 🇰🇷 韩国节点
-
-重命名
-- 🚀 节点选择 -> ✈️ 起飞
-- 🚀 手动切换 -> 👆🏻 指定
-- ♻️ 自动选择 -> ⚡ 低延迟
-- 📺 哔哩哔哩 -> 📺 B站
-- 🎯 全球直连 -> 🛩️ 墙内
-- 🐟 漏网之鱼 -> 🌐 未知站点
-- 🇭🇰 香港节点 -> 🇭🇰 香港
-- 🇨🇳 台湾节点 -> 🇹🇼 台湾
-- 🇸🇬 狮城节点 -> 🇸🇬 新加坡
-- 🇯🇵 日本节点 -> 🇯🇵 日本
-- 🇺🇲 美国节点 -> 🇺🇸 美国
-
-合并
-- 🛑 广告拦截 + 🍃 应用净化 -> 💩 广告
-
-新增
-- 🇨🇳 中国 (含 🇭🇰 香港 🇹🇼 台湾)
-- 🎏 其他
-- 🤖 ‍AI
-
-url-test
-- 延迟测试链接 http://www.gstatic.com/generate_204 -> https://i.ytimg.com/generate_204
-- 间隔时间 300秒 -> 15/30秒
-- 容差 50/150毫秒 -> 100/300毫秒
-
-📺 ‍B站 默认选择 🇨🇳 ‍中国
-
-正则匹配大小写、简繁体，更好的匹配中转、IPLC节点
-
-LocalAreaNetwork.list 使用 DIRECT
+本仓库只放规则和脱敏配置。节点名称、服务器地址、UUID、密码、Reality 参数和私有订阅地址都属于敏感信息，不应提交到公开 GitHub 仓库。
