@@ -1,0 +1,101 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+
+# Replace this placeholder with your own subscription URL.
+# Do not commit a URL containing credentials or a private token.
+proxy-providers:
+  SUBSCRIPTION:
+    type: http
+    url: "https://YOUR-SUBSCRIPTION-URL"
+    interval: 3600
+    path: ./providers/subscription.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    use: [SUBSCRIPTION]
+    proxies: ["♻️ 自动选择", "🛡️ GFW/异常代理", "🐸 手动切换", DIRECT]
+  - name: "♻️ 自动选择"
+    type: url-test
+    use: [SUBSCRIPTION]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+  - name: "🛡️ GFW/异常代理"
+    type: select
+    proxies: ["🚀 节点选择", "♻️ 自动选择", "🐸 手动切换", DIRECT]
+  - name: "🤖 AI 专用"
+    type: select
+    proxies: ["🚀 节点选择", "♻️ 自动选择", "🐸 手动切换", DIRECT]
+  - name: "🎬 流媒体"
+    type: select
+    proxies: ["🚀 节点选择", "♻️ 自动选择", "🐸 手动切换", DIRECT]
+  - name: "🐸 手动切换"
+    type: select
+    use: [SUBSCRIPTION]
+    proxies: [DIRECT]
+  - name: "🎯 全球直连"
+    type: select
+    proxies: [DIRECT, "🚀 节点选择"]
+
+rule-providers:
+  AI:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/laoluonb/clashrule/main/AI.list
+    path: ./ruleset/AI.list
+    interval: 86400
+  Copilot:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/laoluonb/clashrule/main/Copilot.list
+    path: ./ruleset/Copilot.list
+    interval: 86400
+  GFW:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
+    path: ./ruleset/ProxyGFWlist.list
+    interval: 86400
+  CN:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
+    path: ./ruleset/ChinaDomain.list
+    interval: 86400
+  ChinaMedia:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMedia/ChinaMedia.list
+    path: ./ruleset/ChinaMedia.list
+    interval: 86400
+
+rules:
+  - RULE-SET,AI,🤖 AI 专用
+  - RULE-SET,Copilot,🤖 AI 专用
+  - RULE-SET,GFW,🛡️ GFW/异常代理
+  - RULE-SET,ChinaMedia,🎯 全球直连
+  - RULE-SET,CN,🎯 全球直连
+  - GEOIP,CN,🎯 全球直连,no-resolve
+  - MATCH,🛡️ GFW/异常代理
