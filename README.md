@@ -69,3 +69,11 @@ https://api.asailor.org/sub
 - 服务器管理密码和 SSH 凭据
 
 旧提交历史中可能仍存在已移除的敏感文件；如这些凭据仍在使用，应先轮换凭据，再进行 Git 历史清理。
+
+## Simple Mihomo 模板
+
+[`configs/simple-mihomo.yaml`](configs/simple-mihomo.yaml) 是从 [`converters/simple.ini`](converters/simple.ini) 转换的独立配置，保留规则匹配顺序、地区组、自动选择、故障转移以及 ChatGPT、Copilot 和媒体分组。
+
+在本地把 `proxy-providers.subscription.url` 的占位符替换成输出 `proxies:` 列表的 Mihomo 订阅地址，再在 Mihomo 客户端载入配置。使用 Sub-Store 时，填输出节点列表的链接；需要认证的订阅只在本地配置。以后向该订阅添加节点，刷新节点提供器即可更新各策略组。
+
+地区组按节点名称里的旗帜、地区名或常见代码筛选。INI 的逐条重命名和自动加旗帜仍由订阅转换器处理。
