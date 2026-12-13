@@ -1,0 +1,523 @@
+# Sub-Store mihomoConfig overlay; nodes are supplied by the selected subscription.
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+profile:
+  store-selected: true
+
+proxy-groups:
+  - name: '🚀 节点选择'
+    type: select
+    proxies:
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+
+  - name: '♻️ 自动选择'
+    type: url-test
+    include-all-proxies: true
+    empty-fallback: REJECT
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 300
+    expected-status: 204
+    tolerance: 50
+
+  - name: '🤖 ChatGPT'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+
+  - name: '💧 Copilot'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+      - 'DIRECT'
+
+  - name: '🪟 Microsoft'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+      - 'DIRECT'
+
+  - name: '🍀 Google'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+
+  - name: '🍎 Apple'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+      - 'DIRECT'
+
+  - name: '🎵 TikTok'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+      - 'DIRECT'
+
+  - name: '🎵 Spotify'
+    type: select
+    proxies:
+      - '🎥 解锁节点'
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+      - 'DIRECT'
+
+  - name: '🎥 Netflix'
+    type: select
+    proxies:
+      - '🎥 解锁节点'
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+
+  - name: '🎥 TVB'
+    type: select
+    proxies:
+      - '🎥 解锁节点'
+      - '🇭🇰 香港节点'
+      - '🐸 手动切换'
+
+  - name: '🎮 游戏平台'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+      - 'DIRECT'
+
+  - name: '📺 哔哩哔哩'
+    type: select
+    proxies:
+      - '🇭🇰 香港节点'
+      - '🇹🇼 台湾节点'
+      - 'DIRECT'
+
+  - name: '🌍 国外媒体'
+    type: select
+    proxies:
+      - '🚀 节点选择'
+      - '♻️ 自动选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇺🇲 美国节点'
+      - '🇰🇷 韩国节点'
+      - '🌐 其他地区'
+      - 'DIRECT'
+
+  - name: '🎯 全球直连'
+    type: select
+    proxies:
+      - 'DIRECT'
+
+  - name: '🐟 漏网之鱼'
+    type: select
+    proxies:
+      - 'DIRECT'
+      - '🚀 节点选择'
+      - '🔯 故障转移'
+      - '🐸 手动切换'
+      - '🇭🇰 香港节点'
+      - '🇯🇵 日本节点'
+      - '🇸🇬 狮城节点'
+      - '🇰🇷 韩国节点'
+      - '🇺🇲 美国节点'
+      - '🌐 其他地区'
+
+  - name: '🐸 手动切换'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+
+  - name: '🇭🇰 香港节点'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    filter: '(?i)(🇭🇰|香港|hong[ -]?kong|\bHK\b)'
+
+  - name: '🇯🇵 日本节点'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    filter: '(?i)(🇯🇵|日本|东京|東京|大阪|japan|tokyo|\bJP\b)'
+
+  - name: '🇸🇬 狮城节点'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    filter: '(?i)(🇸🇬|新加坡|狮城|獅城|singapore|\bSG\b)'
+
+  - name: '🇺🇲 美国节点'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    filter: '(?i)(🇺🇸|🇺🇲|美国|美國|united states|\b(?:US|USA)\b)'
+
+  - name: '🇰🇷 韩国节点'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    filter: '(?i)(🇰🇷|韩国|韓國|首尔|首爾|korea|\bKR\b)'
+
+  - name: '🇹🇼 台湾节点'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    filter: '(?i)(🇹🇼|台湾|台灣|臺灣|taiwan|\bTW\b)'
+
+  - name: '🌐 其他地区'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    exclude-filter: '(?i)(🇭🇰|香港|hong[ -]?kong|\bHK\b)|(🇯🇵|日本|东京|東京|大阪|japan|tokyo|\bJP\b)|(🇸🇬|新加坡|狮城|獅城|singapore|\bSG\b)|(🇺🇸|🇺🇲|美国|美國|united states|\b(?:US|USA)\b)|(🇰🇷|韩国|韓國|首尔|首爾|korea|\bKR\b)|(🇹🇼|台湾|台灣|臺灣|taiwan|\bTW\b)|(🇨🇳|中国|中國|\bCN\b)'
+
+  - name: '🔯 故障转移'
+    type: fallback
+    include-all-proxies: true
+    empty-fallback: REJECT
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 300
+    expected-status: 204
+
+  - name: '🎥 解锁节点'
+    type: select
+    include-all-proxies: true
+    empty-fallback: REJECT
+    filter: '(NF|奈飞|解锁|Netflix|NETFLIX|Media)'
+
+rule-providers:
+  direct:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/laoluonb/clashrule/refs/heads/main/rules/Direct.list'
+    path: ./rulesets/simple/direct.list
+    interval: 86400
+  bilibili:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.list'
+    path: ./rulesets/simple/bilibili.list
+    interval: 86400
+  bilibilihmt:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/BilibiliHMT.list'
+    path: ./rulesets/simple/bilibilihmt.list
+    interval: 86400
+  bilibili-2:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list'
+    path: ./rulesets/simple/bilibili-2.list
+    interval: 86400
+  ai:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/laoluonb/clashrule/refs/heads/main/rules/AI.list'
+    path: ./rulesets/simple/ai.list
+    interval: 86400
+  googlefcm:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleFCM/GoogleFCM.list'
+    path: ./rulesets/simple/googlefcm.list
+    interval: 86400
+  googlecnproxyip:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleCNProxyIP.list'
+    path: ./rulesets/simple/googlecnproxyip.list
+    interval: 86400
+  googlecn:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleCN.list'
+    path: ./rulesets/simple/googlecn.list
+    interval: 86400
+  google:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list'
+    path: ./rulesets/simple/google.list
+    interval: 86400
+  google-2:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.list'
+    path: ./rulesets/simple/google-2.list
+    interval: 86400
+  onedrive:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OneDrive/OneDrive.list'
+    path: ./rulesets/simple/onedrive.list
+    interval: 86400
+  microsoft:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list'
+    path: ./rulesets/simple/microsoft.list
+    interval: 86400
+  copilot:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/laoluonb/clashrule/refs/heads/main/rules/Copilot.list'
+    path: ./rulesets/simple/copilot.list
+    interval: 86400
+  apple:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list'
+    path: ./rulesets/simple/apple.list
+    interval: 86400
+  spotify:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.list'
+    path: ./rulesets/simple/spotify.list
+    interval: 86400
+  netflix:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list'
+    path: ./rulesets/simple/netflix.list
+    interval: 86400
+  tvb:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TVB/TVB.list'
+    path: ./rulesets/simple/tvb.list
+    interval: 86400
+  tiktok:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list'
+    path: ./rulesets/simple/tiktok.list
+    interval: 86400
+  proxymedia:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list'
+    path: ./rulesets/simple/proxymedia.list
+    interval: 86400
+  telegram:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/Telegram.list'
+    path: ./rulesets/simple/telegram.list
+    interval: 86400
+  chinamedia:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMedia/ChinaMedia.list'
+    path: ./rulesets/simple/chinamedia.list
+    interval: 86400
+  steam-cdn:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/laoluonb/clashrule/refs/heads/main/rules/Steam_CDN.list'
+    path: ./rulesets/simple/steam-cdn.list
+    interval: 86400
+  localareanetwork:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list'
+    path: ./rulesets/simple/localareanetwork.list
+    interval: 86400
+  unban:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list'
+    path: ./rulesets/simple/unban.list
+    interval: 86400
+  steamcn:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list'
+    path: ./rulesets/simple/steamcn.list
+    interval: 86400
+  chinadomain:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list'
+    path: ./rulesets/simple/chinadomain.list
+    interval: 86400
+  chinacompanyip:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list'
+    path: ./rulesets/simple/chinacompanyip.list
+    interval: 86400
+  download:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list'
+    path: ./rulesets/simple/download.list
+    interval: 86400
+  china:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.list'
+    path: ./rulesets/simple/china.list
+    interval: 86400
+  privatetracker:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrivateTracker/PrivateTracker.list'
+    path: ./rulesets/simple/privatetracker.list
+    interval: 86400
+  proxygfwlist:
+    type: http
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list'
+    path: ./rulesets/simple/proxygfwlist.list
+    interval: 86400
+
+rules:
+  - 'RULE-SET,direct,🎯 全球直连'
+  - 'RULE-SET,bilibili,📺 哔哩哔哩'
+  - 'RULE-SET,bilibilihmt,📺 哔哩哔哩'
+  - 'RULE-SET,bilibili-2,📺 哔哩哔哩'
+  - 'RULE-SET,ai,🤖 ChatGPT'
+  - 'RULE-SET,googlefcm,🍀 Google'
+  - 'DOMAIN-SUFFIX,xn--ngstr-lra8j.com,🍀 Google'
+  - 'DOMAIN-SUFFIX,services.googleapis.cn,🍀 Google'
+  - 'RULE-SET,googlecnproxyip,🍀 Google'
+  - 'RULE-SET,googlecn,🍀 Google'
+  - 'RULE-SET,google,🍀 Google'
+  - 'RULE-SET,google-2,🍀 Google'
+  - 'RULE-SET,onedrive,🪟 Microsoft'
+  - 'RULE-SET,microsoft,🪟 Microsoft'
+  - 'RULE-SET,copilot,💧 Copilot'
+  - 'RULE-SET,apple,🍎 Apple'
+  - 'RULE-SET,spotify,🎵 Spotify'
+  - 'RULE-SET,netflix,🎥 Netflix'
+  - 'RULE-SET,tvb,🎥 TVB'
+  - 'RULE-SET,tiktok,🎵 TikTok'
+  - 'RULE-SET,proxymedia,🌍 国外媒体'
+  - 'RULE-SET,telegram,♻️ 自动选择'
+  - 'RULE-SET,chinamedia,🎯 全球直连'
+  - 'RULE-SET,steam-cdn,🎯 全球直连'
+  - 'RULE-SET,localareanetwork,🎯 全球直连'
+  - 'RULE-SET,unban,🎯 全球直连'
+  - 'RULE-SET,steamcn,🎯 全球直连'
+  - 'RULE-SET,chinadomain,🎯 全球直连'
+  - 'RULE-SET,chinacompanyip,🎯 全球直连'
+  - 'RULE-SET,download,🎯 全球直连'
+  - 'RULE-SET,china,🎯 全球直连'
+  - 'RULE-SET,privatetracker,🎯 全球直连'
+  - 'RULE-SET,proxygfwlist,🚀 节点选择'
+  - 'GEOSITE,CN,🎯 全球直连'
+  - 'GEOIP,CN,🎯 全球直连,no-resolve'
+  - 'GEOSITE,geolocation-!cn,🚀 节点选择'
+  - 'MATCH,🐟 漏网之鱼'

@@ -77,3 +77,5 @@ https://api.asailor.org/sub
 在本地把 `proxy-providers.subscription.url` 的占位符替换成输出 `proxies:` 列表的 Mihomo 订阅地址，再在 Mihomo 客户端载入配置。使用 Sub-Store 时，填输出节点列表的链接；需要认证的订阅只在本地配置。以后向该订阅添加节点，刷新节点提供器即可更新各策略组。
 
 地区组按节点名称里的旗帜、地区名或常见代码筛选。INI 的逐条重命名和自动加旗帜仍由订阅转换器处理。
+
+Sub-Store 的「mihomo 配置」文件可在「脚本操作 → 链接」中使用 [`configs/simple-substore.yaml`](configs/simple-substore.yaml) 的 Raw 地址；节点由该文件所选的订阅提供。
