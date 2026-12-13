@@ -59,14 +59,14 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/laoluonb/clashrule/main/rules/AI.list
+    url: https://raw.githubusercontent.com/laoluonb/clashrule/refs/heads/main/rules/AI.list
     path: ./ruleset/AI.list
     interval: 86400
   Copilot:
     type: http
     behavior: classical
     format: text
-    url: https://raw.githubusercontent.com/laoluonb/clashrule/main/rules/Copilot.list
+    url: https://raw.githubusercontent.com/laoluonb/clashrule/refs/heads/main/rules/Copilot.list
     path: ./ruleset/Copilot.list
     interval: 86400
   GFW:

@@ -48,7 +48,7 @@ proxy-providers:
 [`converters/simple.ini`](./converters/simple.ini) 是 ACL4SSR 兼容的转换模板。仓库规则可通过 GitHub Raw 引用：
 
 ```text
-https://raw.githubusercontent.com/laoluonb/clashrule/main/rules/AI.list
+https://raw.githubusercontent.com/laoluonb/clashrule/refs/heads/main/rules/AI.list
 ```
 
 转换服务示例：
