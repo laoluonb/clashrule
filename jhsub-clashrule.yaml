@@ -30,7 +30,7 @@ proxy-groups:
   - name: "🚀 节点选择"
     type: select
     use: [SUBSCRIPTION]
-    proxies: ["♻️ 自动选择", "🛡️ GFW/异常代理", "🐸 手动切换", DIRECT]
+    proxies: ["♻️ 自动选择", "🐸 手动切换", DIRECT]
   - name: "♻️ 自动选择"
     type: url-test
     use: [SUBSCRIPTION]
@@ -39,7 +39,7 @@ proxy-groups:
     tolerance: 50
   - name: "🛡️ GFW/异常代理"
     type: select
-    proxies: ["🚀 节点选择", "♻️ 自动选择", "🐸 手动切换", DIRECT]
+    proxies: ["♻️ 自动选择", "🐸 手动切换", DIRECT]
   - name: "🤖 AI 专用"
     type: select
     proxies: ["🚀 节点选择", "♻️ 自动选择", "🐸 手动切换", DIRECT]
